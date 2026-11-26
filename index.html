@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez Aube, une licorne qui veille sur la vallée des Brumes.">
+  <title>Clair de Lune · La licorne des Brumes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #231633;
+      background: #faf7fd;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    :focus-visible { outline: 3px solid #7546a6; outline-offset: 5px; }
+    .bar, main, footer { width: min(92%, 84rem); margin-inline: auto; }
+    .bar, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .bar { position: relative; z-index: 1; min-height: 5rem; }
+    .bar nav { margin-left: auto; }
+    .tools { flex: none; }
+    .tools summary {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .8rem;
+      border: 1px solid #e9ddf0;
+      border-radius: 999px;
+      background: white;
+      color: #56346e;
+      cursor: pointer;
+      list-style: none;
+    }
+    .tools summary::-webkit-details-marker { display: none; }
+    .tools summary::after { content: ""; width: .4em; height: .4em; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+    .tools[open] summary::after { transform: rotate(225deg); }
+    .tool-menu {
+      position: absolute;
+      top: calc(100% - .25rem);
+      left: 0;
+      width: min(22rem, 100%);
+      padding: .75rem;
+      border: 1px solid #e9ddf0;
+      border-radius: 1rem;
+      background: white;
+      box-shadow: 0 1rem 2rem #331d4922;
+    }
+    .tool-tabs { display: flex; gap: .25rem; }
+    .tool-tabs button {
+      flex: 1;
+      padding: .5rem .25rem;
+      border: 0;
+      border-radius: .5rem;
+      background: #f6effa;
+      color: #56346e;
+      font: inherit;
+      cursor: pointer;
+    }
+    .tool-tabs button[aria-selected="true"] { background: #56346e; color: white; }
+    .tool-menu p, .tool-menu ul { margin: .8rem .35rem .25rem; }
+    .tool-menu ul { padding-left: 1.25rem; line-height: 1.65; }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 750; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: #ede0f8;
+      color: #5a3282;
+    }
+    .bar a { color: #56346e; text-underline-offset: .3em; }
+    .hero {
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: clamp(32rem, 52vw, 46rem);
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 2rem;
+      background: #e8d9f3;
+    }
+    .hero img, .hero::after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero img { z-index: -2; object-fit: cover; object-position: center top; }
+    .hero::after {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(90deg, #f1e5fa 0%, #f1e5fae8 20%, #f1e5fa70 43%, transparent 66%);
+    }
+    .intro { padding: clamp(2rem, 6vw, 6rem); }
+    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 400; }
+    h1 { font-size: clamp(3.5rem, 7.2vw, 7rem); line-height: .94; letter-spacing: -.065em; }
+    h1 em { color: #663e82; font-weight: inherit; }
+    p { line-height: 1.65; }
+    .intro p { max-width: 27ch; margin: 1.5rem 0; font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .85rem 1.3rem;
+      border-radius: 999px;
+      background: #331d49;
+      color: white;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .button:hover { background: #56346e; }
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding: clamp(2rem, 6vw, 5rem);
+      margin-block: 1.5rem;
+      border: 1px solid #e9ddf0;
+      border-radius: 1.5rem;
+      background: #fff;
+      scroll-margin-top: 1rem;
+    }
+    h2 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.04em; }
+    .legend p { max-width: 50ch; margin: 0; color: #524360; }
+    footer { border-top: 1px solid #e9ddf0; padding-block: 1.25rem; color: #524360; }
+    @media (max-width: 45rem) {
+      .bar { min-height: 4rem; gap: .55rem; }
+      .brand { gap: .4rem; }
+      .mark { flex: none; width: 2rem; height: 2rem; }
+      .hero { min-height: 0; border-radius: 1.25rem; }
+      .hero img { position: static; aspect-ratio: 4 / 3; height: auto; object-position: 78% top; order: -1; }
+      .hero::after { content: none; }
+      .intro { padding: 1.5rem; }
+      h1 { font-size: clamp(2.75rem, 10vw, 4.5rem); }
+      .legend { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .button { transition: background-color .2s; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <details class="tools">
+      <summary>Menu</summary>
+      <div class="tool-menu">
+        <div class="tool-tabs" role="tablist" aria-label="Informations">
+          <button type="button" id="tab-meteo" role="tab" aria-controls="meteo" aria-selected="true">Météo</button>
+          <button type="button" id="tab-date" role="tab" aria-controls="date" aria-selected="false" tabindex="-1">Date</button>
+          <button type="button" id="tab-agenda" role="tab" aria-controls="agenda" aria-selected="false" tabindex="-1">Agenda</button>
+        </div>
+        <div id="meteo" role="tabpanel" aria-labelledby="tab-meteo" tabindex="0">
+          <p><strong>Météo imaginaire de la vallée</strong><br>Brume légère et ciel dégagé sur les crêtes.</p>
+        </div>
+        <div id="date" role="tabpanel" aria-labelledby="tab-date" tabindex="0" hidden>
+          <p><time id="today"></time></p>
+        </div>
+        <div id="agenda" role="tabpanel" aria-labelledby="tab-agenda" tabindex="0" hidden>
+          <p><strong>Au programme dans la vallée</strong></p>
+          <ul>
+            <li>Au crépuscule · Balade sur le sentier des Brumes</li>
+            <li>À la tombée de la nuit · Observation des planètes</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <div class="brand"><span class="mark" aria-hidden="true">☾</span> Clair de Lune</div>
+    <nav aria-label="Navigation principale"><a href="#legende">La légende</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="titre">
+      <img src="licorne-planetes.png" alt="Une licorne blanche à la crinière rose dans les montagnes, sous un ciel pastel où flottent deux planètes.">
+      <div class="intro">
+        <h1 id="titre">La licorne<br><em>des Brumes</em></h1>
+        <p>Au creux des montagnes, une licorne apparaît quand le ciel devient mauve.</p>
+        <a class="button" href="#legende"><span aria-hidden="true">✦</span> Découvrir la légende</a>
+      </div>
+    </section>
+    <section class="legend" id="legende" aria-labelledby="titre-legende">
+      <h2 id="titre-legende">On l’appelle Aube</h2>
+      <p>Les habitants de la vallée racontent qu’Aube descend des crêtes au premier croissant de lune. Sur son passage, les fleurs de nuit s’ouvrent une à une. Leur lueur dessine un sentier qui guide les voyageurs jusqu’au village.</p>
+    </section>
+  </main>
+  <footer><span>Clair de Lune</span><span aria-hidden="true">✦</span></footer>
+  <script>
+    const menu = document.querySelector('.tools');
+    const tabs = [...menu.querySelectorAll('[role="tab"]')];
+    const today = document.querySelector('#today');
+    const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full' });
+
+    function selectTab(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+      today.textContent = dateFormat.format(new Date());
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const nextIndex = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (nextIndex === undefined) return;
+        event.preventDefault();
+        selectTab(tabs[nextIndex]);
+        tabs[nextIndex].focus();
+      });
+    }
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  </script>
+</body>
+</html>
